@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>🌤️ Weather Dashboard</h1>
+                <button id="darkModeToggle" class="dark-mode-btn" title="Toggle dark mode">🌙</button>
+            </div>
+            <p>Check the weather anywhere in the world</p>
+        </header>
+
+        <div class="search-section">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Enter city name..." 
+                class="search-input"
+                autocomplete="off"
+            >
+            <button id="searchBtn" class="search-btn">Search</button>
+            <button id="currentLocationBtn" class="location-btn" title="Get current location">📍</button>
+        </div>
+
+        <div class="temp-toggle">
+            <label>Temperature Unit:</label>
+            <button id="celsiusBtn" class="temp-btn active">°C</button>
+            <button id="fahrenheitBtn" class="temp-btn">°F</button>
+        </div>
+
+        <div id="favorites" class="favorites-section hidden">
+            <h3>Favorite Cities</h3>
+            <div id="favoritesList" class="favorites-list"></div>
+        </div>
+
+        <div class="weather-container">
+            <div id="weatherInfo" class="weather-info hidden">
+                <div class="current-weather">
+                    <div class="city-header">
+                        <h2 id="cityName"></h2>
+                        <button id="favoriteBtn" class="favorite-btn" title="Add to favorites">☆</button>
+                    </div>
+                    <div class="weather-main">
+                        <img id="weatherIcon" src="" alt="Weather icon">
+                        <div>
+                            <p id="temperature" class="temp"></p>
+                            <p id="description" class="description"></p>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail">
+                            <span class="label">Feels Like</span>
+                            <span id="feelsLike" class="value"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Humidity</span>
+                            <span id="humidity" class="value"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Wind Speed</span>
+                            <span id="windSpeed" class="value"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Pressure</span>
+                            <span id="pressure" class="value"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">UV Index</span>
+                            <span id="uvIndex" class="value"></span>
+                        </div>
+                        <div class="detail">
+                            <span class="label">Visibility</span>
+                            <span id="visibility" class="value"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3>5-Day Forecast</h3>
+                    <div id="forecast" class="forecast-container"></div>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+            <div id="loading" class="loading hidden">⏳ Loading weather data...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
